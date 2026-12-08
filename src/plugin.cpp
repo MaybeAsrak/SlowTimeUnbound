@@ -320,7 +320,8 @@ void InitSerialization() {
 }
 
 SKSEPluginLoad(const SKSE::LoadInterface* skse) {
-    SKSE::Init(skse);
+    // CommonLib only honors the first trampoline allocation, so reserve room for every hook here
+    SKSE::Init(skse, { .trampoline = true, .trampolineSize = 256 });
     InitSerialization();
     Hooks::Install();
     return true;
